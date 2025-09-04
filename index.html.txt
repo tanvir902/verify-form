@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ট্রেড লাইসেন্স ভেরিফিকেশন</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    .header {
+      background-color: #4CAF50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background-color: white;
+      padding: 20px;
+      border: 1px solid #ddd;
+    }
+    .form-section {
+      margin-bottom: 20px;
+    }
+    input[type="text"] {
+      padding: 10px;
+      width: 300px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+    th {
+      background-color: #f2f2f2;
+      text-align: left;
+    }
+    #result {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h2>অনলাইন সার্টিফিকেট সিস্টেম</h2>
+</div>
+
+<div class="container">
+  <h3>ট্রেড লাইসেন্স ভেরিফিকেশন</h3>
+
+  <div class="form-section">
+    <label for="searchText">আপনার আবেদন আইডি / সনদ নম্বর:</label><br><br>
+    <input type="text" id="searchText" placeholder="যেমনঃ 7337281018">
+    <button onclick="verify()">ভেরিফাই করুন</button>
+  </div>
+
+  <div id="result"></div>
+</div>
+
+<script>
+  const licenseData = {
+    "7337281018": {
+      name: "AMINUL VARIETIES STORE",
+      owner: "AMINUL ISLAM",
+      nature: "Individual",
+      type: "MODI MAL, RETAILER",
+      address: "RUBBER DAM, BAHARA, 3 NO Bahara Union, Habiganj, Sylhet",
+      startDate: "01 June 2024",
+      issueDate: "30/07/2025",
+      union: "3 No Bahara Union Parishad",
+      officer: "Mosharraf Hossain"
+    }
+  };
+
+  function verify() {
+    const input = document.getElementById("searchText").value.trim();
+    const result = document.getElementById("result");
+
+    if (licenseData[input]) {
+      const d = licenseData[input];
+      result.innerHTML = `
+        <p><strong>The Trade License bearing Application ID / Certificate No. ${input}</strong> has been issued to <strong>${d.owner}</strong> on <strong>${d.issueDate}</strong>, by the of <strong>${d.union}</strong>, <strong>${d.officer}</strong>.</p>
+        <table>
+          <tr><th>Business Organization Name</th><td>${d.name}</td></tr>
+          <tr><th>Owner's/Proprietor’s Name</th><td>${d.owner}</td></tr>
+          <tr><th>Nature of Business (Individual/Joint/Others)</th><td>${d.nature}</td></tr>
+          <tr><th>Business Type</th><td>${d.type}</td></tr>
+          <tr><th>Address of Business Organization</th><td>${d.address}</td></tr>
+          <tr><th>Business Starting Date</th><td>${d.startDate}</td></tr>
+        </table>
+      `;
+    } else {
+      result.innerHTML = `<p style="color: red;">কোনো তথ্য পাওয়া যায়নি। অনুগ্রহ করে সঠিক নম্বর দিন।</p>`;
+    }
+  }
+</script>
+
+</body>
+</html>
